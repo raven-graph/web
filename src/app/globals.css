@@ -273,6 +273,19 @@
 .rg-service li[data-live="false"] .rg-service-state { background: var(--rg-credit); }
 .rg-service p { margin-top: 16px; font-size: 18px; line-height: 1.45; color: #E6E9F5; max-width: 30ch; }
 
+/* Team: one index row per person, same rules as the glossary */
+.rg-team { padding-top: 104px; padding-bottom: 120px; scroll-margin-top: 32px; }
+.rg-team:has(+ .rg-notes) { padding-bottom: 88px; }
+.rg-team + .rg-notes { padding-top: 0; }
+.rg-team h2 { font-weight: 800; font-size: clamp(32px, 4vw, 58px); line-height: 1.02; letter-spacing: -0.025em; }
+.rg-team ul { list-style: none; margin: 40px 0 0; padding: 0; border-top: 6px solid var(--rg-ink); }
+.rg-team li { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 32px; padding: 26px 0 30px; border-bottom: 2px solid var(--rg-ink); align-items: baseline; }
+.rg-team h3 { font-weight: 800; font-size: clamp(26px, 2.6vw, 34px); letter-spacing: -0.02em; line-height: 1.1; }
+.rg-role { font-weight: 800; font-size: 19px; color: var(--rg-equities); }
+.rg-role + p { margin-top: 10px; font-size: 19px; line-height: 1.45; max-width: 52ch; }
+.rg-team .rg-text-link { display: inline-block; margin-top: 16px; }
+.rg-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
 /* Notes */
 .rg-notes { padding-top: 104px; padding-bottom: 120px; }
 .rg-notes h2 { font-weight: 800; font-size: 28px; letter-spacing: -0.02em; }
@@ -356,6 +369,8 @@
   .rg-service li:nth-child(2) .rg-service-track { display: none; }
 }
 @media (max-width: 900px) {
+  /* four nav links leave no room for the tagline below this width */
+  .rg-bar-tag { display: none; }
   .rg-merge { display: none; }
   .rg-pipe { display: grid; }
   .rg-pipe, .rg-pipe-main { grid-template-columns: 1fr; }
@@ -395,6 +410,9 @@
   .rg-service-track { top: 26px; bottom: 0; left: 9px; right: auto; width: 8px; height: auto; }
   .rg-service-track[data-live="false"] { height: auto; width: 0; border-top: 0; border-left: 8px dashed var(--rg-credit); }
   .rg-service p { max-width: none; }
+  .rg-team { padding-top: 72px; padding-bottom: 88px; }
+  .rg-team:has(+ .rg-notes) { padding-bottom: 64px; }
+  .rg-team li { grid-template-columns: 1fr; gap: 8px; }
   .rg-notes li { flex-direction: column; gap: 6px; }
   .rg-foot-close { padding: 80px 0 88px; }
   .rg-read { padding-top: 52px; padding-bottom: 88px; }

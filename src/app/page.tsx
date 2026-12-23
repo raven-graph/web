@@ -64,6 +64,16 @@ const SCALES = [
 // "Equities book up 46% since February, 34 points ahead of the S&P 500
 // (paper trading, small book)."
 // TODO: add "First graph model: <date>." to the Graph model row once set.
+// Founder-voice bios, not CVs. Prior employers and titles must match the person's CV.
+const TEAM: { name: string; role: string; bio: string; href: string }[] = [
+  {
+    name: "Gabriel Goulart",
+    role: "Co-founder and CEO",
+    bio: "Started RavenGraph on one bet: markets are a single connected system, and a model should learn them that way. Runs the company and builds the engine behind its live trading book. Before that, led data and analytics at Whop while the marketplace grew 12x. Trained as a control and automation engineer at UFSC, and studied data science at Cornell on exchange.",
+    href: "https://www.linkedin.com/in/goulartgabriel",
+  },
+];
+
 const SERVICE: { name: string; live: boolean; text: string }[] = [
   {
     name: "Engine",
@@ -243,6 +253,24 @@ export default function LandingPage() {
               })}
             </ol>
           </div>
+        </section>
+
+        <section className="rg-wrap rg-team" id="team">
+          <h2>Team</h2>
+          <ul>
+            {TEAM.map((m) => (
+              <li key={m.name}>
+                <h3>{m.name}</h3>
+                <div>
+                  <p className="rg-role">{m.role}</p>
+                  <p>{m.bio}</p>
+                  <a href={m.href} className="rg-text-link" target="_blank" rel="noopener noreferrer">
+                    LinkedIn<span className="rg-sr"> profile of {m.name}</span>
+                  </a>
+                </div>
+              </li>
+            ))}
+          </ul>
         </section>
 
         {notes.length > 0 && (
